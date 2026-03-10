@@ -1,0 +1,115 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,          // чуть выше, чем часто в LainOS — для читаемости
+    "spacing": 4,
+    "margin": "4 8 0 8",   // небольшие отступы по бокам, как в типичных lain-ризах
+
+    "modules-left": [
+        "wlr/workspaces",
+        "wlr/mode"
+    ],
+
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "pulseaudio",
+        "network",
+        "battery",
+        "backlight",
+        "cpu",
+        "memory",
+        "custom/keybinds_hint",   // опционально, если хочешь подсказку по хоткеям
+        "tray"
+    ],
+
+    // -------------------------------------------------------
+    // Модули
+    // -------------------------------------------------------
+
+    "wlr/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "sort-by-number": true,
+        "persistent-workspaces": {
+            "*": 5          // можно 7–10, как часто в LainOS
+        },
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            // или более атмосферные: "", "", "", "", "" и т.д.
+            "active": "",
+            "urgent": ""
+        }
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%Y-%m-%d  %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-bluetooth": "{volume}% {icon}",
+        "format-muted": " muted",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", ""]
+        },
+        "scroll-step": 5,
+        "on-click": "pavucontrol"
+    },
+
+    "network": {
+        "format-wifi": " {essid}",
+        "format-ethernet": "",
+        "format-disconnected": "⚠",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+        "on-click": "nm-connection-editor"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-icons": ["", "", "", "", ""]
+    },
+
+    "backlight": {
+        "format": "{percent}% {icon}",
+        "format-icons": ["", ""]
+    },
+
+    "cpu": {
+        "format": " {usage}%"
+    },
+
+    "memory": {
+        "format": " {used:0.1f}GiB"
+    },
+
+    "tray": {
+        "spacing": 10
+    },
+
+    // Пример кастомного модуля (можно убрать или поменять)
+    "custom/keybinds_hint": {
+        "format": " ? ",
+        "exec": "echo 'Super → menu   Super+Shift+Q → close'",
+        "interval": 3600,
+        "tooltip": false
+    }
+}

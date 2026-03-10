@@ -1,0 +1,83 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: JetBrainsMono Nerd Font, monospace;   /* или Fira Code Nerd Font */
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(15, 15, 20, 0.92);    /* почти чёрный с лёгкой прозрачностью */
+    color: #d0d0d0;
+    transition: none;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #555;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: #aaffaa;           /* лёгкий кислотный зелёный — классика Lain-вайба */
+    background: rgba(40, 60, 40, 0.4);
+    border-bottom: 3px solid #55ff55;
+}
+
+#workspaces button:hover {
+    background: rgba(60, 80, 60, 0.3);
+}
+
+#clock {
+    color: #aaaaaa;
+    font-weight: 500;
+}
+
+#pulseaudio {
+    color: #88ccff;
+}
+
+#pulseaudio.muted {
+    color: #666;
+}
+
+#network {
+    color: #ffaa88;
+}
+
+#network.disconnected {
+    color: #ff5555;
+}
+
+#battery {
+    color: #ffffaa;
+}
+
+#battery.warning {
+    color: #ffaa55;
+}
+
+#battery.critical {
+    color: #ff5555;
+    animation: blink 0.8s infinite alternate;
+}
+
+#cpu, #memory {
+    color: #aaaaff;
+}
+
+#tray menu {
+    background: #111;
+    color: #ccc;
+}
+
+/* glitch/scanline эффект — опционально, если хочешь больше атмосферы */
+@keyframes blink {
+    to { opacity: 0.7; }
+}
+
+/* очень тонкая линия-разделитель в стиле старых CRT */
+tooltip {
+    background: #0a0a0e;
+    border: 1px solid #222;
+}
